@@ -1,0 +1,10 @@
+.scrollArea {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.column {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 28px 20px 12px;
+}

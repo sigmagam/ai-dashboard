@@ -1,0 +1,122 @@
+.page {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.column {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+.back {
+  display: inline-block;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+
+.back:hover {
+  color: var(--text-primary);
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 24px;
+}
+
+.section {
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+}
+
+.section:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.sectionTitle {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+  margin: 0 0 16px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.rowLabel {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.rowHint {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  max-width: 360px;
+}
+
+.select {
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  padding: 0 8px;
+  max-width: 220px;
+}
+
+.testButton {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.testButton:hover {
+  background: var(--surface-2);
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--text-tertiary);
+}
+
+.statusOk {
+  background: var(--success);
+}
+
+.statusFail {
+  background: var(--danger);
+}
+
+.statusText {
+  font-size: 13px;
+  color: var(--text-secondary);
+}

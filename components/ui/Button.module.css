@@ -1,0 +1,52 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+  background: transparent;
+  color: var(--text-primary);
+  transition: background var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+  color: var(--text-tertiary);
+  background: var(--surface-2);
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+.primary:hover {
+  background: color-mix(in srgb, var(--accent) 88%, black);
+}
+
+.ghost:hover {
+  background: var(--surface-2);
+}
+
+.outline {
+  border-color: var(--border);
+  background: var(--surface);
+}
+.outline:hover {
+  background: var(--surface-2);
+}
+
+.danger-outline {
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+  color: var(--danger);
+  background: var(--surface);
+}
+.danger-outline:hover {
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+}

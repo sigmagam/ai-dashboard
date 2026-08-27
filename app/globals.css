@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #FAFAF9;
+  --surface: #FFFFFF;
+  --surface-2: #F2F1EE;
+  --border: #E4E2DD;
+  --text-primary: #1C1B19;
+  --text-secondary: #6B6862;
+  --text-tertiary: #9C988F;
+
+  --accent: #D9622B;
+  --accent-contrast: #FFFFFF;
+
+  --danger: #C4432B;
+  --success: #4B7A5A;
+  --warning: #B8862B;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --elevation: 0 4px 16px rgba(0, 0, 0, 0.08);
+
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --sidebar-width: 260px;
+  --content-max-width: 720px;
+
+  --transition-fast: 120ms ease-out;
+  --transition-panel: 160ms ease-out;
+}
+
+[data-theme='dark'] {
+  --bg: #121110;
+  --surface: #181715;
+  --surface-2: #201F1C;
+  --border: #2C2A26;
+  --text-primary: #F2F0EC;
+  --text-secondary: #A8A49B;
+  --text-tertiary: #77736A;
+  --elevation: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea {
+  font-family: inherit;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* Global focus ring - flat, no glow */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+}
