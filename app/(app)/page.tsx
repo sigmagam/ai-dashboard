@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Sidebar } from "@/components/sidebar/Sidebar";
-import { ModelSelector } from "@/components/model-selector/ModelSelector";
 import { MessageList } from "@/components/chat/MessageList";
 import { Composer } from "@/components/chat/Composer";
 import { useModels } from "@/hooks/useModels";
@@ -92,13 +91,13 @@ export default function DashboardPage() {
             <MenuIcon />
           </button>
 
-          <ModelSelector
-            models={models}
-            selectedModelId={activeConversation?.model ?? null}
-            onSelect={handleSelectModel}
-            loading={modelsLoading}
-            error={modelsError}
-          />
+          <span className={styles.wordmark}>
+            {activeConversation?.title && activeConversation.messages.length > 0
+              ? activeConversation.title
+              : "Nexa"}
+          </span>
+
+          <div className={styles.headerSpacer} />
         </header>
 
         {activeConversation ? (
@@ -116,6 +115,11 @@ export default function DashboardPage() {
               disabled={!activeConversation.model}
               supportsVision={currentModel?.capabilities.vision}
               prefill={starterPrompt}
+              models={models}
+              selectedModelId={activeConversation.model}
+              onSelectModel={handleSelectModel}
+              modelsLoading={modelsLoading}
+              modelsError={modelsError}
             />
           </>
         ) : (

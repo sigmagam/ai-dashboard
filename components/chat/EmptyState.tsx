@@ -13,7 +13,6 @@ const CHIPS: { label: string; prompt: string; visionOnly?: boolean }[] = [
   { label: "Analyze a document", prompt: "Help me analyze ", visionOnly: true },
   { label: "Brainstorm ideas", prompt: "Help me brainstorm ideas for " },
   { label: "Summarize text", prompt: "Summarize the following: " },
-  { label: "Compare two models", prompt: "" },
 ];
 
 export function EmptyState({ onPick, modelSupportsVision }: Props) {
@@ -23,8 +22,8 @@ export function EmptyState({ onPick, modelSupportsVision }: Props) {
     <div className={styles.wrapper}>
       <h1 className={styles.headline}>What are we working on?</h1>
       <p className={styles.sub}>
-        Pick a model above, then start typing. Switch models anytime without losing
-        your conversation.
+        Choose a model in the composer below, then start typing. Switch models
+        anytime without losing your conversation.
       </p>
       <div className={styles.chips}>
         {chips.map((c) => (

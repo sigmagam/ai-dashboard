@@ -31,12 +31,14 @@
   globals.css
 /components
   /sidebar
-  /model-selector
+  /model-selector            → v2: rendered inside Composer, not the header.
+    ModelSelector.tsx         desktop popover + mobile bottom sheet, same data/logic
+    ModelSheet.tsx            mobile bottom-sheet presentation, shares list rendering
   /chat
     MessageList.tsx
     Message.tsx
-    Composer.tsx
-    EmptyState.tsx
+    Composer.tsx              now hosts ModelSelector's trigger in its toolbar row
+    EmptyState.tsx             quick-action chips now write into composer draft state
   /markdown
     MarkdownRenderer.tsx
     CodeBlock.tsx

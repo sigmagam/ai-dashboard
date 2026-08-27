@@ -2,11 +2,13 @@
 // convenience map - it is NOT the source of truth for what providers exist. Anything
 // not in this map still works, just falls back to an uppercased version of the prefix.
 const KNOWN_PROVIDER_LABELS: Record<string, string> = {
-  gc: "Gemini",
+  ag: "Antigravity",
+  cf: "Cloudflare",
+  cloudflare: "Cloudflare",
+  gc: "Google",
   gcli: "Grok",
   nvidia: "NVIDIA",
   groq: "Groq",
-  cloudflare: "Cloudflare",
   openrouter: "OpenRouter",
   mistral: "Mistral",
   ps: "Poolside",

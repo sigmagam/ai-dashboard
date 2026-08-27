@@ -49,20 +49,27 @@ place to pick a model and chat.
 
 ## 7. Empty State (new chat, no messages)
 Not a generic "How can I help you?". Show **Nexa's** starting surface:
-- Short product framing line.
-- A row of 4–6 action chips tied to real capability, driven by the *currently selected
+- Short product framing line (v2: references the composer below, not a header
+  selector, since the model picker now lives in the composer per §8).
+- A row of action chips tied to real capability, driven by the *currently selected
   model's* capabilities where relevant:
   - "Explain a concept"
   - "Write code"
-  - "Analyze a document" (only emphasized if vision/tools capable)
+  - "Analyze a document" (only shown if the current model is vision-capable)
   - "Brainstorm ideas"
   - "Summarize text"
-  - "Compare two models" (Nexa-specific — opens model selector with compare hint)
-- Clicking a chip pre-fills the composer with a starter prompt, doesn't auto-send.
+- Clicking a chip pre-fills the composer with a starter prompt and focuses it; it
+  never auto-sends. Every chip must have a real, non-empty prompt — no decorative or
+  placeholder chips ("Compare two models" was removed for this reason: it had no
+  working behavior attached).
 
 ## 8. Model Selector Requirements
-- Trigger: pill button in chat header showing current model name + provider glyph.
-- Opens a popover/command-menu (not a native `<select>`).
+**(v2 update)** The trigger lives in the composer's toolbar, not the header — the
+header no longer shows or references the selected model at all. This makes explicit
+which model will answer the *next* message, right where that message is typed.
+- Trigger: control inside the composer toolbar showing current model name + monogram/glyph.
+- Opens a popover (desktop) anchored upward from the composer, or a bottom sheet
+  (mobile, <768px) — never a native `<select>`.
 - Sections: search input at top; provider filter chips; grouped model list.
 - Each row: model display name, provider tag, context length (humanized, e.g. "1M ctx"),
   capability icons (only icons for capabilities that are `true`).
@@ -70,6 +77,16 @@ Not a generic "How can I help you?". Show **Nexa's** starting surface:
 - Selecting a model mid-conversation only affects the *next* message in that
   conversation; the conversation's `model` field updates and is visibly reflected in
   the header.
+
+## 8a. Provider Name Normalization (v2)
+Model ID prefixes must map to human-readable provider names via an extendable table
+(`ag` → Antigravity, `cf` → Cloudflare, `gc` → Google, `gcli` → Grok, `nvidia` →
+NVIDIA, `groq` → Groq, `openrouter` → OpenRouter, `mistral` → Mistral, `ps` →
+Poolside, `siliconflow` → SiliconFlow). Unmapped prefixes still render (capitalized
+fallback), never as a raw 2-3 letter code and never crash. Model display name is
+humanized from the last path segment of the ID (e.g.
+`siliconflow/deepseek-ai/DeepSeek-V4-Pro` → name "DeepSeek V4 Pro", provider
+"SiliconFlow") — the raw ID is retained internally for the API request only.
 
 ## 9. Conversation Data Model
 ```ts

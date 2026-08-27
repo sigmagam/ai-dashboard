@@ -38,6 +38,19 @@
   background: var(--surface-2);
 }
 
+.wordmark {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.headerSpacer {
+  flex: 1;
+}
+
 .loadingState {
   flex: 1;
   display: flex;

@@ -9,9 +9,19 @@ type Props = {
   anchorRef: React.RefObject<HTMLElement>;
   children: ReactNode;
   width?: number;
+  /** "bottom" (default) opens below the anchor; "top" opens above it - used when the
+   * anchor sits near the bottom of the viewport (e.g. the composer's model trigger). */
+  placement?: "top" | "bottom";
 };
 
-export function Popover({ open, onClose, anchorRef, children, width = 380 }: Props) {
+export function Popover({
+  open,
+  onClose,
+  anchorRef,
+  children,
+  width = 380,
+  placement = "bottom",
+}: Props) {
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -44,7 +54,14 @@ export function Popover({ open, onClose, anchorRef, children, width = 380 }: Pro
   if (!open) return null;
 
   return (
-    <div ref={panelRef} className={styles.panel} style={{ width }} role="dialog">
+    <div
+      ref={panelRef}
+      className={[styles.panel, placement === "top" && styles.panelTop]
+        .filter(Boolean)
+        .join(" ")}
+      style={{ width }}
+      role="dialog"
+    >
       {children}
     </div>
   );

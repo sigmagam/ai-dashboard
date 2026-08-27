@@ -86,6 +86,7 @@
 
 .itemActive {
   background: var(--surface-2);
+  box-shadow: var(--depth-1-shadow);
 }
 
 .itemTitle {
@@ -130,7 +131,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  box-shadow: var(--elevation);
+  box-shadow: var(--depth-2-shadow);
   min-width: 120px;
   overflow: hidden;
 }
@@ -188,7 +189,7 @@
     z-index: 50;
     transform: translateX(-100%);
     transition: transform var(--transition-panel);
-    box-shadow: var(--elevation);
+    box-shadow: var(--depth-2-shadow);
   }
 
   .sidebarOpen {

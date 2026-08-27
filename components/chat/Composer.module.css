@@ -3,25 +3,27 @@
   margin: 0 auto;
   width: 100%;
   padding: 0 20px 20px;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
 }
 
 .container {
   display: flex;
-  align-items: flex-end;
-  gap: 8px;
+  flex-direction: column;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface);
-  padding: 10px 10px 10px 16px;
-  transition: border-color var(--transition-fast);
+  box-shadow: var(--depth-2-shadow), var(--depth-2-highlight);
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .container:focus-within {
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  box-shadow: var(--depth-3-shadow), var(--depth-2-highlight);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  transform: translateY(-1px);
 }
 
 .textarea {
-  flex: 1;
   border: none;
   outline: none;
   resize: none;
@@ -30,7 +32,7 @@
   font-size: 15px;
   line-height: 1.5;
   max-height: 220px;
-  padding: 6px 0;
+  padding: 14px 16px 6px;
 }
 
 .textarea::placeholder {
@@ -41,11 +43,19 @@
   color: var(--text-tertiary);
 }
 
-.actions {
+.toolbar {
   display: flex;
   align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px 8px 10px;
+}
+
+.toolbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
 }
 
 .iconButton {
@@ -58,10 +68,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--transition-fast);
 }
 
-.iconButton:hover {
+.iconButton:hover:not(:disabled) {
   background: var(--surface-2);
+}
+
+.iconButton:disabled {
+  color: var(--text-tertiary);
+  cursor: not-allowed;
 }
 
 .sendButton {
@@ -74,16 +91,25 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background var(--transition-fast);
+  flex-shrink: 0;
+  box-shadow: var(--depth-1-shadow);
+  transition: background var(--transition-fast), box-shadow 100ms ease-out,
+    transform 100ms ease-out;
 }
 
 .sendButton:hover:not(:disabled) {
   background: color-mix(in srgb, var(--accent) 88%, black);
 }
 
+.sendButton:active:not(:disabled) {
+  box-shadow: var(--pressed-shadow);
+  transform: translateY(0.5px);
+}
+
 .sendButton:disabled {
   background: var(--surface-2);
   color: var(--text-tertiary);
+  box-shadow: none;
   pointer-events: none;
 }
 
@@ -97,10 +123,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--transition-fast), transform 100ms ease-out;
 }
 
 .stopButton:hover {
   background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+}
+
+.stopButton:active {
+  transform: translateY(0.5px);
 }
 
 .hint {
@@ -108,4 +140,10 @@
   color: var(--text-tertiary);
   text-align: center;
   margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+  .hint {
+    display: none;
+  }
 }

@@ -6,15 +6,32 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  box-shadow: var(--elevation);
+  box-shadow: var(--depth-2-shadow);
   overflow: hidden;
-  animation: enter var(--transition-panel);
+  animation: enterDown var(--transition-panel);
 }
 
-@keyframes enter {
+.panelTop {
+  top: auto;
+  bottom: calc(100% + 8px);
+  animation: enterUp var(--transition-panel);
+}
+
+@keyframes enterDown {
   from {
     opacity: 0;
-    transform: translateY(-4px);
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes enterUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
   to {
     opacity: 1;

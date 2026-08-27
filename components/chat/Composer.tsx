@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ModelSelector } from "@/components/model-selector/ModelSelector";
+import type { AIModel } from "@/lib/types";
 import styles from "./Composer.module.css";
 
 type Props = {
@@ -11,6 +13,11 @@ type Props = {
   disabled?: boolean;
   supportsVision?: boolean;
   prefill?: string;
+  models: AIModel[];
+  selectedModelId: string | null;
+  onSelectModel: (modelId: string) => void;
+  modelsLoading?: boolean;
+  modelsError?: string | null;
 };
 
 export function Composer({
@@ -21,6 +28,11 @@ export function Composer({
   disabled,
   supportsVision,
   prefill,
+  models,
+  selectedModelId,
+  onSelectModel,
+  modelsLoading,
+  modelsError,
 }: Props) {
   const [value, setValue] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -67,18 +79,29 @@ export function Composer({
           disabled={disabled}
           rows={1}
         />
-        <div className={styles.actions}>
-          {supportsVision && (
-            <button
-              type="button"
-              className={styles.iconButton}
-              title="Attach image"
-              aria-label="Attach image"
-              disabled={disabled}
-            >
-              <PaperclipIcon />
-            </button>
-          )}
+
+        <div className={styles.toolbar}>
+          <div className={styles.toolbarLeft}>
+            <ModelSelector
+              models={models}
+              selectedModelId={selectedModelId}
+              onSelect={onSelectModel}
+              loading={modelsLoading}
+              error={modelsError}
+            />
+
+            {supportsVision && (
+              <button
+                type="button"
+                className={styles.iconButton}
+                title="Attach image"
+                aria-label="Attach image"
+                disabled={disabled}
+              >
+                <PaperclipIcon />
+              </button>
+            )}
+          </div>
 
           {isStreaming ? (
             <button
