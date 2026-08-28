@@ -1,19 +1,21 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Sidebar } from "@/components/sidebar/Sidebar";
 import { MessageList } from "@/components/chat/MessageList";
-import { Composer } from "@/components/chat/Composer";
+import { Composer, type ComposerHandle } from "@/components/chat/Composer";
 import { useModels } from "@/hooks/useModels";
 import { useConversations } from "@/hooks/useConversations";
 import { useChatStream } from "@/hooks/useChatStream";
 import { useThemeSync } from "@/hooks/useThemeSync";
+import { useConnectionStatus } from "@/hooks/useConnectionStatus";
 import { loadSettings } from "@/lib/conversations";
 import styles from "./page.module.css";
 
 export default function DashboardPage() {
   useThemeSync();
-  const { models, loading: modelsLoading, error: modelsError } = useModels();
+  const connectionStatus = useConnectionStatus();
+  const { models, loading: modelsLoading, error: modelsError, reload: reloadModels } = useModels();
   const [settings] = useState(() =>
     typeof window !== "undefined" ? loadSettings() : { enterToSend: true, theme: "system" as const }
   );
@@ -33,9 +35,10 @@ export default function DashboardPage() {
     updateMessage,
   } = useConversations(defaultModelId);
 
-  const { send, stop, isStreaming } = useChatStream(appendMessage, updateMessage);
+  const { send, stop, retry, isStreaming } = useChatStream(appendMessage, updateMessage);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [starterPrompt, setStarterPrompt] = useState<string | undefined>(undefined);
+  const composerRef = useRef<ComposerHandle>(null);
 
   // Once models load, if there's no conversation yet, seed one so the UI never
   // shows a broken/empty shell.
@@ -60,6 +63,15 @@ export default function DashboardPage() {
   function handleSelectModel(modelId: string) {
     if (!activeId) return;
     setConversationModel(activeId, modelId);
+  }
+
+  function handleRetry(messageId: string) {
+    if (!activeConversation) return;
+    retry(activeConversation, messageId);
+  }
+
+  function handleChangeModel() {
+    composerRef.current?.openModelPicker();
   }
 
   return (
@@ -98,6 +110,32 @@ export default function DashboardPage() {
           </span>
 
           <div className={styles.headerSpacer} />
+
+          <span className={styles.status} title={
+            connectionStatus === "online"
+              ? "Connected to the AI gateway"
+              : connectionStatus === "offline"
+              ? "Unable to reach the AI gateway"
+              : "Checking connection…"
+          }>
+            <span
+              className={[
+                styles.statusDot,
+                connectionStatus === "online" && styles.statusOnline,
+                connectionStatus === "offline" && styles.statusOffline,
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              aria-hidden
+            />
+            <span className={styles.statusLabel}>
+              {connectionStatus === "online"
+                ? "Online"
+                : connectionStatus === "offline"
+                ? "Offline"
+                : "Checking…"}
+            </span>
+          </span>
         </header>
 
         {activeConversation ? (
@@ -106,8 +144,11 @@ export default function DashboardPage() {
               messages={activeConversation.messages}
               currentModel={currentModel}
               onPickStarter={setStarterPrompt}
+              onRetry={handleRetry}
+              onChangeModel={handleChangeModel}
             />
             <Composer
+              ref={composerRef}
               onSend={handleSend}
               onStop={stop}
               isStreaming={isStreaming}
@@ -120,6 +161,7 @@ export default function DashboardPage() {
               onSelectModel={handleSelectModel}
               modelsLoading={modelsLoading}
               modelsError={modelsError}
+              onRetryModels={reloadModels}
             />
           </>
         ) : (

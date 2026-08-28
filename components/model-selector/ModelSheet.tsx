@@ -13,6 +13,7 @@ type Props = {
   onSelect: (modelId: string) => void;
   loading?: boolean;
   error?: string | null;
+  onRetryLoad?: () => void;
 };
 
 /** Mobile (<768px) presentation of the model picker - a bottom sheet, not a popover. */
@@ -24,6 +25,7 @@ export function ModelSheet({
   onSelect,
   loading,
   error,
+  onRetryLoad,
 }: Props) {
   useEffect(() => {
     if (!open) return;
@@ -62,6 +64,7 @@ export function ModelSheet({
           loading={loading}
           error={error}
           autoFocusSearch={false}
+          onRetryLoad={onRetryLoad}
         />
       </div>
     </div>

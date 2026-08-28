@@ -4,6 +4,7 @@
   --bg: #FAFAF9;
   --surface: #FFFFFF;
   --surface-2: #F2F1EE;
+  --surface-3: #EAE8E3;
   --border: #E4E2DD;
   --text-primary: #1C1B19;
   --text-secondary: #6B6862;
@@ -20,15 +21,42 @@
   --radius-md: 10px;
   --radius-lg: 14px;
 
-  --elevation: 0 4px 16px rgba(0, 0, 0, 0.08);
+  /* ============================================================
+     Depth system (design.md sec 1a) - v3, full 6-level scale.
+     Level 0/1 are structural (no shadow/border). Levels 2-5 each
+     define border + shadow + (Level 4/5 only) an inset top-edge
+     highlight. One shared light source: top-left highlight,
+     down-right shadow (design.md sec 1b) - never deviate per-component.
+     ============================================================ */
 
-  /* Depth system (design.md §1a) - functional 3D, applied only to interactive
-     surfaces. Each level is border + shadow + (if raised) an inset top highlight. */
-  --depth-1-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --depth-2-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-  --depth-2-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  --depth-3-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  --pressed-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  /* Level 2 - Panel (sidebar, header, message column) */
+  --depth-2-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  /* Level 3 - Card (list rows, user bubble, settings row, chips) */
+  --depth-3-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --depth-3-hover-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+
+  /* Level 4 - Control (composer, model trigger, buttons, code block frame) */
+  --depth-4-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --depth-4-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  --depth-4-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  /* Level 5 - Floating (popovers, sheets, dropdown menus, tooltips) */
+  --depth-5-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  --depth-5-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  /* Shared interaction states for any Level-4/5 control */
+  --depth-pressed-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --lift-hover: translateY(-1px);
+  --lift-pressed: translateY(0.5px);
+
+  /* Legacy aliases (v2 naming) kept so existing component CSS keeps working
+     without a mass find/replace - new component CSS should prefer the
+     --depth-N-* names above. */
+  --elevation: var(--depth-5-shadow);
+  --depth-1-shadow: var(--depth-3-shadow);
+  --depth-2-highlight: var(--depth-4-highlight);
+  --pressed-shadow: var(--depth-pressed-shadow);
 
   --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -38,23 +66,28 @@
 
   --transition-fast: 120ms ease-out;
   --transition-panel: 160ms ease-out;
+  --transition-press: 100ms ease-out;
 }
 
 [data-theme='dark'] {
   --bg: #121110;
   --surface: #181715;
   --surface-2: #201F1C;
+  --surface-3: #262420;
   --border: #2C2A26;
   --text-primary: #F2F0EC;
   --text-secondary: #A8A49B;
   --text-tertiary: #77736A;
-  --elevation: 0 4px 16px rgba(0, 0, 0, 0.4);
 
-  --depth-1-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-  --depth-2-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-  --depth-2-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --depth-3-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-  --pressed-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --depth-2-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --depth-3-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --depth-3-hover-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --depth-4-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --depth-4-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --depth-4-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --depth-5-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --depth-5-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --depth-pressed-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 * {
@@ -69,12 +102,27 @@ body {
 }
 
 body {
-  background: var(--bg);
+  /* Level 0 background (design.md sec 3a) - one permitted gradient in the
+     whole product; must stay imperceptible as a "gradient" and only
+     register as a faint top-left warmth. */
+  background:
+    radial-gradient(ellipse 1200px 800px at 15% -10%,
+      color-mix(in srgb, var(--accent) 3%, transparent), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
   color: var(--text-primary);
   font-family: var(--font-ui);
   font-size: 15px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+[data-theme='dark'] body {
+  background:
+    radial-gradient(ellipse 1200px 800px at 15% -10%,
+      color-mix(in srgb, var(--accent) 4%, transparent), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
 }
 
 a {
@@ -119,4 +167,32 @@ textarea {
 
 [data-theme='dark'] {
   color-scheme: dark;
+}
+
+/* Thin, subtle scrollbars everywhere (design.md sec 38) - not the browser
+   default, but no oversized custom handles either. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+  background-clip: padding-box;
 }

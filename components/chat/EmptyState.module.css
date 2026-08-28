@@ -27,17 +27,28 @@
   gap: 8px;
 }
 
+/* Level 3 cards - resting shadow, hover promotes to a shadow-only lift (no
+   top-highlight - chips are cards, not controls, per design.md sec 1a/sec 10). */
 .chip {
   border: 1px solid var(--border);
-  background: transparent;
+  background: var(--surface);
   color: var(--text-primary);
   font-size: 13.5px;
   padding: 8px 12px;
   border-radius: 8px;
-  transition: background var(--transition-fast), border-color var(--transition-fast);
+  box-shadow: var(--depth-3-shadow);
+  transition: background var(--transition-fast), border-color var(--transition-fast),
+    box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 .chip:hover {
   background: var(--surface-2);
   border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  box-shadow: var(--depth-3-hover-shadow);
+  transform: var(--lift-hover);
+}
+
+.chip:active {
+  box-shadow: var(--depth-pressed-shadow);
+  transform: var(--lift-pressed);
 }

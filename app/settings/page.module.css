@@ -28,22 +28,26 @@
   margin: 0 0 24px;
 }
 
-.section {
-  border-top: 1px solid var(--border);
-  padding: 20px 0;
-}
-
-.section:last-child {
-  border-bottom: 1px solid var(--border);
-}
-
 .sectionTitle {
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-tertiary);
-  margin: 0 0 16px;
+  margin: 0 0 8px;
+  padding: 0 4px;
+}
+
+/* Level 3 - each settings group is one card, per design.md sec 23's mockup,
+   rather than flat divider-separated rows. Individual rows inside share the
+   card and are only separated by a hairline. */
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--depth-3-shadow);
+  margin-bottom: 24px;
+  overflow: hidden;
 }
 
 .row {
@@ -51,7 +55,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 10px 0;
+  padding: 14px 16px;
+}
+
+.row + .row {
+  border-top: 1px solid var(--border);
 }
 
 .rowLabel {
@@ -71,11 +79,50 @@
   height: 32px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--surface);
+  background: var(--surface-2);
   color: var(--text-primary);
   font-size: 13.5px;
   padding: 0 8px;
   max-width: 220px;
+  box-shadow: var(--depth-pressed-shadow);
+}
+
+/* Level 4 control - a real physical toggle, not a bare checkbox. */
+.toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  box-shadow: var(--depth-pressed-shadow);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--transition-fast);
+}
+
+.toggle::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--depth-4-shadow), var(--depth-4-highlight);
+  transition: transform var(--transition-fast);
+}
+
+.toggle:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.toggle:checked::before {
+  transform: translateX(16px);
 }
 
 .testButton {
@@ -83,22 +130,30 @@
   padding: 0 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--surface);
+  background: var(--surface-2);
   color: var(--text-primary);
   font-size: 13px;
   font-weight: 500;
   flex-shrink: 0;
+  box-shadow: var(--depth-4-shadow), var(--depth-4-highlight);
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 .testButton:hover {
-  background: var(--surface-2);
+  box-shadow: var(--depth-4-hover-shadow), var(--depth-4-highlight);
+  transform: var(--lift-hover);
+}
+
+.testButton:active {
+  box-shadow: var(--depth-pressed-shadow);
+  transform: var(--lift-pressed);
 }
 
 .statusRow {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 4px;
+  padding: 0 16px 14px;
 }
 
 .statusDot {

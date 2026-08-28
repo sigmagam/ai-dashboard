@@ -6,24 +6,50 @@
   padding-bottom: calc(20px + env(safe-area-inset-bottom));
 }
 
+/* Level 4 Control - the primary workstation surface (design.md sec 7 v3).
+   Micro-parallax (sec 1c) writes --px/--py here via JS; unset vars default
+   to the plain highlight below with no visible effect when parallax is off. */
 .container {
+  position: relative;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface);
-  box-shadow: var(--depth-2-shadow), var(--depth-2-highlight);
+  box-shadow: var(--depth-4-shadow), var(--depth-4-highlight);
   transition: box-shadow var(--transition-fast), transform var(--transition-fast),
     border-color var(--transition-fast);
+  --px: 50%;
+  --py: 0%;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 400px at var(--px) var(--py),
+    color-mix(in srgb, var(--accent) 3%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.container:focus-within::before {
+  opacity: 1;
 }
 
 .container:focus-within {
-  box-shadow: var(--depth-3-shadow), var(--depth-2-highlight);
+  box-shadow: var(--depth-4-hover-shadow), var(--depth-4-highlight);
   border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
-  transform: translateY(-1px);
+  transform: var(--lift-hover);
 }
 
 .textarea {
+  position: relative;
   border: none;
   outline: none;
   resize: none;
@@ -44,6 +70,7 @@
 }
 
 .toolbar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -81,6 +108,7 @@
   cursor: not-allowed;
 }
 
+/* Send button - a full Level 4 control in miniature (design.md sec 21). */
 .sendButton {
   width: 32px;
   height: 32px;
@@ -92,18 +120,20 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: var(--depth-1-shadow);
-  transition: background var(--transition-fast), box-shadow 100ms ease-out,
-    transform 100ms ease-out;
+  box-shadow: var(--depth-4-shadow);
+  transition: background var(--transition-fast), box-shadow var(--transition-press),
+    transform var(--transition-press);
 }
 
 .sendButton:hover:not(:disabled) {
   background: color-mix(in srgb, var(--accent) 88%, black);
+  box-shadow: var(--depth-4-hover-shadow);
+  transform: var(--lift-hover);
 }
 
 .sendButton:active:not(:disabled) {
-  box-shadow: var(--pressed-shadow);
-  transform: translateY(0.5px);
+  box-shadow: var(--depth-pressed-shadow);
+  transform: var(--lift-pressed);
 }
 
 .sendButton:disabled {
@@ -124,15 +154,20 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: background var(--transition-fast), transform 100ms ease-out;
+  box-shadow: var(--depth-3-shadow);
+  transition: background var(--transition-fast), box-shadow var(--transition-press),
+    transform var(--transition-press);
 }
 
 .stopButton:hover {
   background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+  box-shadow: var(--depth-3-hover-shadow);
+  transform: var(--lift-hover);
 }
 
 .stopButton:active {
-  transform: translateY(0.5px);
+  box-shadow: var(--depth-pressed-shadow);
+  transform: var(--lift-pressed);
 }
 
 .hint {
@@ -144,6 +179,12 @@
 
 @media (max-width: 768px) {
   .hint {
+    display: none;
+  }
+}
+
+@media (hover: none), (max-width: 768px) {
+  .container::before {
     display: none;
   }
 }

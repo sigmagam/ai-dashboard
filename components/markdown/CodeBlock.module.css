@@ -1,9 +1,13 @@
+/* Level 4 - a small physical module embedded in Level-1 prose (design.md sec 19).
+   Outer frame is raised; the code text itself sits on a recessed inner surface
+   one shade back from the header, so it reads as "frame + recessed content". */
 .wrapper {
   background: var(--surface-2);
   border-radius: var(--radius-md);
   overflow: hidden;
   margin: 12px 0;
   border: 1px solid var(--border);
+  box-shadow: var(--depth-4-shadow), var(--depth-4-highlight);
 }
 
 .header {
@@ -12,6 +16,7 @@
   justify-content: space-between;
   padding: 6px 10px;
   border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
 }
 
 .language {
@@ -26,15 +31,26 @@
   background: transparent;
   color: var(--text-secondary);
   font-size: 12px;
-  padding: 2px 6px;
-  border-radius: 4px;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--depth-pressed-shadow);
+  transition: background var(--transition-fast), box-shadow var(--transition-press),
+    transform var(--transition-press), color var(--transition-fast);
 }
 
 .copyButton:hover {
   background: var(--surface);
   color: var(--text-primary);
+  box-shadow: var(--depth-3-shadow);
+  transform: var(--lift-hover);
 }
 
+.copyButton:active {
+  box-shadow: var(--depth-pressed-shadow);
+  transform: var(--lift-pressed);
+}
+
+/* Recessed inner surface - one shade back from the header (design.md sec 19). */
 .pre {
   margin: 0;
   padding: 12px 14px;
@@ -42,4 +58,10 @@
   font-family: var(--font-mono);
   font-size: 13.5px;
   line-height: 1.55;
+  background: color-mix(in srgb, var(--surface-2) 60%, var(--bg));
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+[data-theme='dark'] .pre {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
 }

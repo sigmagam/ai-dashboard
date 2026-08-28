@@ -67,8 +67,10 @@ export default function SettingsPage() {
             </div>
             <input
               type="checkbox"
+              className={styles.toggle}
               checked={settings.enterToSend}
               onChange={(e) => update({ enterToSend: e.target.checked })}
+              aria-label="Enter to send"
             />
           </div>
         </section>

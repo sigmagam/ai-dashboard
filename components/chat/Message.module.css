@@ -12,7 +12,7 @@
   white-space: pre-wrap;
   font-size: 15px;
   line-height: 1.6;
-  box-shadow: var(--depth-1-shadow);
+  box-shadow: var(--depth-3-shadow);
 }
 
 .assistantRow {
@@ -70,10 +70,81 @@
   }
 }
 
-.error {
-  color: var(--danger);
-  font-size: 13.5px;
+/* Level 3 error card (design.md sec 7c) - outline only, never a filled red
+   background, with two real Level-4 inline actions. */
+.errorCard {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--border));
+  border-radius: var(--radius-md);
+  box-shadow: var(--depth-3-shadow);
+  padding: 12px 14px;
   margin-top: 4px;
+}
+
+.errorTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--danger);
+  margin-bottom: 2px;
+}
+
+.errorText {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.errorActions {
+  display: flex;
+  gap: 8px;
+}
+
+.errorButton {
+  height: 30px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 12.5px;
+  font-weight: 500;
+  box-shadow: var(--depth-4-shadow);
+  transition: box-shadow var(--transition-press), transform var(--transition-press);
+}
+
+.errorButton:hover {
+  box-shadow: var(--depth-4-hover-shadow);
+  transform: var(--lift-hover);
+}
+
+.errorButton:active {
+  box-shadow: var(--depth-pressed-shadow);
+  transform: var(--lift-pressed);
+}
+
+.errorButtonSecondary {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  box-shadow: var(--depth-pressed-shadow);
+  transition: box-shadow var(--transition-press), transform var(--transition-press),
+    background var(--transition-fast);
+}
+
+.errorButtonSecondary:hover {
+  background: var(--surface);
+  box-shadow: var(--depth-4-shadow);
+  transform: var(--lift-hover);
+}
+
+.errorButtonSecondary:active {
+  box-shadow: var(--depth-pressed-shadow);
+  transform: var(--lift-pressed);
 }
 
 @media (prefers-reduced-motion: reduce) {

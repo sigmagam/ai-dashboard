@@ -3,6 +3,9 @@
   display: inline-block;
 }
 
+/* Level 4 Control - "recessed into" the composer surface it sits inside
+   (design.md sec 6). Slightly smaller shadow than the composer itself so it
+   reads as a control set into the slab, not a competing raised surface. */
 .trigger {
   display: inline-flex;
   align-items: center;
@@ -11,28 +14,30 @@
   padding: 0 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--surface);
+  background: var(--surface-2);
   color: var(--text-primary);
   font-size: 13.5px;
-  box-shadow: var(--depth-2-shadow), var(--depth-2-highlight);
+  box-shadow: var(--depth-pressed-shadow);
   transition: box-shadow var(--transition-fast), transform var(--transition-fast),
-    border-color var(--transition-fast);
+    border-color var(--transition-fast), background var(--transition-fast);
 }
 
 .trigger:hover:not(:disabled) {
-  box-shadow: var(--depth-3-shadow), var(--depth-2-highlight);
-  transform: translateY(-1px);
+  background: var(--surface);
+  box-shadow: var(--depth-4-shadow), var(--depth-4-highlight);
+  transform: var(--lift-hover);
 }
 
 .trigger:active:not(:disabled) {
-  box-shadow: var(--pressed-shadow);
-  transform: translateY(0.5px);
+  box-shadow: var(--depth-pressed-shadow);
+  transform: var(--lift-pressed);
 }
 
 .trigger[aria-expanded="true"] {
+  background: var(--surface);
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
   transform: none;
-  box-shadow: var(--depth-2-shadow), var(--depth-2-highlight);
+  box-shadow: var(--depth-4-shadow), var(--depth-4-highlight);
 }
 
 .trigger:disabled {

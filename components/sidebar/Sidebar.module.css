@@ -1,8 +1,10 @@
+/* Level 2 - Panel. A large structural surface "attached to the workspace". */
 .sidebar {
   width: var(--sidebar-width);
   flex-shrink: 0;
   background: var(--surface);
   border-right: 1px solid var(--border);
+  box-shadow: var(--depth-2-shadow);
   display: flex;
   flex-direction: column;
   height: 100vh;
@@ -18,6 +20,7 @@
   letter-spacing: -0.01em;
 }
 
+/* New Chat is a primary action - full Level 4 Control treatment (design.md sec 9). */
 .newChat {
   margin: 8px 12px;
   display: flex;
@@ -27,14 +30,22 @@
   padding: 0 10px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: transparent;
+  background: var(--surface-2);
   color: var(--text-primary);
   font-size: 13.5px;
   font-weight: 500;
+  box-shadow: var(--depth-4-shadow), var(--depth-4-highlight);
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 .newChat:hover {
-  background: var(--surface-2);
+  box-shadow: var(--depth-4-hover-shadow), var(--depth-4-highlight);
+  transform: var(--lift-hover);
+}
+
+.newChat:active {
+  box-shadow: var(--depth-pressed-shadow);
+  transform: var(--lift-pressed);
 }
 
 .searchRow {
@@ -68,6 +79,8 @@
   color: var(--text-tertiary);
 }
 
+/* Level 3 (resting -> hover). No shadow at rest; hover promotes to a slight
+   card-lift (shadow only, no highlight - list rows are cards, not controls). */
 .item {
   position: relative;
   display: flex;
@@ -78,15 +91,21 @@
   border-radius: var(--radius-sm);
   font-size: 13.5px;
   cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .item:hover {
   background: var(--surface-2);
+  box-shadow: var(--depth-3-hover-shadow);
 }
 
+/* Level 4-adjacent selection state: promoted shadow + accent left border, no
+   top highlight (selection is "raised", not "glossy" - design.md sec 1a). */
 .itemActive {
   background: var(--surface-2);
-  box-shadow: var(--depth-1-shadow);
+  box-shadow: var(--depth-3-shadow);
+  border-left-color: var(--accent);
 }
 
 .itemTitle {
@@ -123,17 +142,30 @@
   visibility: visible;
 }
 
+/* Level 5 - Floating (dropdown menu). */
 .menu {
   position: absolute;
   right: 0;
   top: 100%;
   z-index: 20;
-  background: var(--surface);
+  background: var(--surface-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  box-shadow: var(--depth-2-shadow);
+  box-shadow: var(--depth-5-shadow), var(--depth-5-highlight);
   min-width: 120px;
   overflow: hidden;
+  animation: menuEnter var(--transition-panel);
+}
+
+@keyframes menuEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .menu button {
@@ -160,6 +192,8 @@
   border-top: 1px solid var(--border);
 }
 
+/* Settings link stays flat at rest (same Level as its parent panel) - it's
+   navigation, not a primary action, so it doesn't earn Level-4 treatment. */
 .settingsLink {
   display: flex;
   align-items: center;
@@ -170,11 +204,13 @@
   font-size: 13.5px;
   color: var(--text-secondary);
   text-decoration: none;
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .settingsLink:hover {
   background: var(--surface-2);
   color: var(--text-primary);
+  box-shadow: var(--depth-3-hover-shadow);
 }
 
 .scrim {
@@ -189,7 +225,7 @@
     z-index: 50;
     transform: translateX(-100%);
     transition: transform var(--transition-panel);
-    box-shadow: var(--depth-2-shadow);
+    box-shadow: var(--depth-5-shadow);
   }
 
   .sidebarOpen {

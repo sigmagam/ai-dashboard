@@ -1,12 +1,15 @@
+/* Level 5 - Floating. Popovers sit above the workspace, on --surface-3 (one
+   step darker than any panel it opened from) so it visibly reads as "above"
+   rather than "the same plane" (design.md sec 3 color system). */
 .panel {
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
   z-index: 40;
-  background: var(--surface);
+  background: var(--surface-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  box-shadow: var(--depth-2-shadow);
+  box-shadow: var(--depth-5-shadow), var(--depth-5-highlight);
   overflow: hidden;
   animation: enterDown var(--transition-panel);
 }

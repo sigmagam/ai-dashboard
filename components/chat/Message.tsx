@@ -7,9 +7,11 @@ import styles from "./Message.module.css";
 type Props = {
   message: MessageType;
   model?: AIModel | null;
+  onRetry?: (messageId: string) => void;
+  onChangeModel?: () => void;
 };
 
-export function Message({ message, model }: Props) {
+export function Message({ message, model, onRetry, onChangeModel }: Props) {
   if (message.role === "user") {
     return (
       <div className={styles.userRow}>
@@ -38,7 +40,26 @@ export function Message({ message, model }: Props) {
       )}
 
       {message.status === "error" && (
-        <div className={styles.error}>{message.error}</div>
+        <div className={styles.errorCard}>
+          <div className={styles.errorTitle}>Generation failed</div>
+          <div className={styles.errorText}>{message.error}</div>
+          <div className={styles.errorActions}>
+            <button
+              type="button"
+              className={styles.errorButton}
+              onClick={() => onRetry?.(message.id)}
+            >
+              Retry
+            </button>
+            <button
+              type="button"
+              className={styles.errorButtonSecondary}
+              onClick={() => onChangeModel?.()}
+            >
+              Change model
+            </button>
+          </div>
+        </div>
       )}
     </div>
   );

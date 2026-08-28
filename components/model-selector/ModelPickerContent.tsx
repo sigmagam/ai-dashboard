@@ -12,6 +12,7 @@ type Props = {
   loading?: boolean;
   error?: string | null;
   autoFocusSearch?: boolean;
+  onRetryLoad?: () => void;
 };
 
 const CAPABILITY_GLYPHS: { key: keyof AIModel["capabilities"]; label: string; glyph: string }[] = [
@@ -33,6 +34,7 @@ export function ModelPickerContent({
   loading,
   error,
   autoFocusSearch = true,
+  onRetryLoad,
 }: Props) {
   const [query, setQuery] = useState("");
   const [providerFilter, setProviderFilter] = useState<string | null>(null);
@@ -102,8 +104,26 @@ export function ModelPickerContent({
       )}
 
       <div className={styles.list} role="listbox">
-        {loading && <div className={styles.stateText}>Loading models…</div>}
-        {!loading && error && <div className={styles.stateText}>{error}</div>}
+        {loading && (
+          <div className={styles.loadingRow}>
+            <span className={styles.loadingDots} aria-hidden>
+              <span />
+              <span />
+              <span />
+            </span>
+            Loading models…
+          </div>
+        )}
+        {!loading && error && (
+          <div className={styles.errorState}>
+            <div className={styles.errorStateText}>{error}</div>
+            {onRetryLoad && (
+              <button type="button" className={styles.retryButton} onClick={onRetryLoad}>
+                Retry
+              </button>
+            )}
+          </div>
+        )}
         {!loading && !error && filtered.length === 0 && (
           <div className={styles.stateText}>No models match your search.</div>
         )}

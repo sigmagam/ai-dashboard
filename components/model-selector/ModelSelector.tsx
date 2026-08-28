@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { forwardRef, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { Popover } from "@/components/ui/Popover";
 import { ModelPickerContent } from "./ModelPickerContent";
 import { ModelSheet } from "./ModelSheet";
@@ -15,6 +15,11 @@ type Props = {
   loading?: boolean;
   error?: string | null;
   disabled?: boolean;
+  onRetryLoad?: () => void;
+};
+
+export type ModelSelectorHandle = {
+  open: () => void;
 };
 
 /**
@@ -22,18 +27,21 @@ type Props = {
  * not the header. Desktop: opens a popover anchored upward from the trigger.
  * Mobile (<768px): opens a bottom sheet instead, since a popover anchored to a
  * bottom toolbar has nowhere good to render on a small screen.
+ *
+ * Exposes an imperative `open()` so an error card's "Change model" action (see
+ * Message.tsx / design.md §7c) can open this picker from outside the composer.
  */
-export function ModelSelector({
-  models,
-  selectedModelId,
-  onSelect,
-  loading,
-  error,
-  disabled,
-}: Props) {
+export const ModelSelector = forwardRef<ModelSelectorHandle, Props>(function ModelSelector(
+  { models, selectedModelId, onSelect, loading, error, disabled, onRetryLoad },
+  ref
+) {
   const [open, setOpen] = useState(false);
   const anchorRef = useRef<HTMLButtonElement>(null);
   const isMobile = useIsMobileViewport();
+
+  useImperativeHandle(ref, () => ({
+    open: () => setOpen(true),
+  }));
 
   const selected = useMemo(
     () => models.find((m) => m.id === selectedModelId) ?? null,
@@ -81,6 +89,7 @@ export function ModelSelector({
             onSelect={handleSelect}
             loading={loading}
             error={error}
+            onRetryLoad={onRetryLoad}
           />
         </Popover>
       )}
@@ -94,8 +103,9 @@ export function ModelSelector({
           onSelect={handleSelect}
           loading={loading}
           error={error}
+          onRetryLoad={onRetryLoad}
         />
       )}
     </div>
   );
-}
+});

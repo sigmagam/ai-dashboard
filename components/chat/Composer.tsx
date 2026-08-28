@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ModelSelector } from "@/components/model-selector/ModelSelector";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { ModelSelector, type ModelSelectorHandle } from "@/components/model-selector/ModelSelector";
+import { useMicroParallax } from "@/hooks/useMicroParallax";
 import type { AIModel } from "@/lib/types";
 import styles from "./Composer.module.css";
 
@@ -18,24 +19,39 @@ type Props = {
   onSelectModel: (modelId: string) => void;
   modelsLoading?: boolean;
   modelsError?: string | null;
+  onRetryModels?: () => void;
 };
 
-export function Composer({
-  onSend,
-  onStop,
-  isStreaming,
-  enterToSend,
-  disabled,
-  supportsVision,
-  prefill,
-  models,
-  selectedModelId,
-  onSelectModel,
-  modelsLoading,
-  modelsError,
-}: Props) {
+export type ComposerHandle = {
+  openModelPicker: () => void;
+};
+
+export const Composer = forwardRef<ComposerHandle, Props>(function Composer(
+  {
+    onSend,
+    onStop,
+    isStreaming,
+    enterToSend,
+    disabled,
+    supportsVision,
+    prefill,
+    models,
+    selectedModelId,
+    onSelectModel,
+    modelsLoading,
+    modelsError,
+    onRetryModels,
+  },
+  ref
+) {
   const [value, setValue] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const containerRef = useMicroParallax<HTMLDivElement>();
+  const modelSelectorRef = useRef<ModelSelectorHandle>(null);
+
+  useImperativeHandle(ref, () => ({
+    openModelPicker: () => modelSelectorRef.current?.open(),
+  }));
 
   useEffect(() => {
     if (prefill !== undefined) {
@@ -68,7 +84,7 @@ export function Composer({
 
   return (
     <div className={styles.wrapper}>
-      <div className={styles.container}>
+      <div className={styles.container} ref={containerRef}>
         <textarea
           ref={textareaRef}
           className={styles.textarea}
@@ -83,11 +99,13 @@ export function Composer({
         <div className={styles.toolbar}>
           <div className={styles.toolbarLeft}>
             <ModelSelector
+              ref={modelSelectorRef}
               models={models}
               selectedModelId={selectedModelId}
               onSelect={onSelectModel}
               loading={modelsLoading}
               error={modelsError}
+              onRetryLoad={onRetryModels}
             />
 
             {supportsVision && (
@@ -132,7 +150,7 @@ export function Composer({
       </div>
     </div>
   );
-}
+});
 
 function SendIcon() {
   return (

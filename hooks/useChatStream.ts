@@ -24,25 +24,8 @@ export function useChatStream(
     abortRef.current?.abort();
   }, []);
 
-  const send = useCallback(
-    async (conversation: Conversation, userText: string) => {
-      const trimmed = userText.trim();
-      if (!trimmed || isStreaming) return;
-
-      const userMessage = createMessage("user", trimmed, { status: "done" });
-      appendMessage(conversation.id, userMessage);
-
-      const assistantMessage = createMessage("assistant", "", {
-        status: "pending",
-        model: conversation.model,
-      });
-      appendMessage(conversation.id, assistantMessage);
-
-      const history = [...conversation.messages, userMessage].map((m) => ({
-        role: m.role,
-        content: m.content,
-      }));
-
+  const runCompletion = useCallback(
+    async (conversation: Conversation, assistantMessage: Message, history: Pick<Message, "role" | "content">[]) => {
       const controller = new AbortController();
       abortRef.current = controller;
       setIsStreaming(true);
@@ -69,7 +52,6 @@ export function useChatStream(
         });
       } catch (err) {
         if (controller.signal.aborted) {
-          // User explicitly stopped generation - keep whatever was streamed so far.
           updateMessage(conversation.id, assistantMessage.id, {
             content: accumulated,
             status: "done",
@@ -89,8 +71,65 @@ export function useChatStream(
         abortRef.current = null;
       }
     },
-    [appendMessage, updateMessage, isStreaming]
+    [updateMessage]
   );
 
-  return { send, stop, isStreaming };
+  const send = useCallback(
+    async (conversation: Conversation, userText: string) => {
+      const trimmed = userText.trim();
+      if (!trimmed || isStreaming) return;
+
+      const userMessage = createMessage("user", trimmed, { status: "done" });
+      appendMessage(conversation.id, userMessage);
+
+      const assistantMessage = createMessage("assistant", "", {
+        status: "pending",
+        model: conversation.model,
+      });
+      appendMessage(conversation.id, assistantMessage);
+
+      const history = [...conversation.messages, userMessage].map((m) => ({
+        role: m.role,
+        content: m.content,
+      }));
+
+      await runCompletion(conversation, assistantMessage, history);
+    },
+    [appendMessage, isStreaming, runCompletion]
+  );
+
+  /**
+   * Retry (design.md §7c): re-sends the same conversation history up to (and
+   * including) the last user message, replacing the failed assistant message
+   * in place rather than appending a duplicate user turn.
+   */
+  const retry = useCallback(
+    async (conversation: Conversation, failedAssistantId: string) => {
+      if (isStreaming) return;
+
+      const failedIndex = conversation.messages.findIndex((m) => m.id === failedAssistantId);
+      if (failedIndex === -1) return;
+
+      const historyMessages = conversation.messages.slice(0, failedIndex);
+      const history = historyMessages.map((m) => ({ role: m.role, content: m.content }));
+
+      updateMessage(conversation.id, failedAssistantId, {
+        content: "",
+        status: "pending",
+        error: undefined,
+      });
+
+      const assistantStub: Message = {
+        ...conversation.messages[failedIndex],
+        content: "",
+        status: "pending",
+        error: undefined,
+      };
+
+      await runCompletion(conversation, assistantStub, history);
+    },
+    [isStreaming, runCompletion, updateMessage]
+  );
+
+  return { send, stop, retry, isStreaming };
 }

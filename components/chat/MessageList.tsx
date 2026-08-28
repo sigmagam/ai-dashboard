@@ -10,9 +10,11 @@ type Props = {
   messages: MessageType[];
   currentModel: AIModel | null;
   onPickStarter: (prompt: string) => void;
+  onRetry?: (messageId: string) => void;
+  onChangeModel?: () => void;
 };
 
-export function MessageList({ messages, currentModel, onPickStarter }: Props) {
+export function MessageList({ messages, currentModel, onPickStarter, onRetry, onChangeModel }: Props) {
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -34,7 +36,13 @@ export function MessageList({ messages, currentModel, onPickStarter }: Props) {
     <div className={styles.scrollArea}>
       <div className={styles.column}>
         {messages.map((m) => (
-          <Message key={m.id} message={m} model={currentModel} />
+          <Message
+            key={m.id}
+            message={m}
+            model={currentModel}
+            onRetry={onRetry}
+            onChangeModel={onChangeModel}
+          />
         ))}
         <div ref={bottomRef} />
       </div>
